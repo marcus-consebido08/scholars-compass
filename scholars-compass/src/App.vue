@@ -40,14 +40,14 @@ function handleSearch() {
       <div class="logo-circle">
         <img class="logo-image" :src="logoUrl" alt="Scholar Compass logo" />
       </div>
-      <a href="#login" class="login-link">Log in</a>
+      <a href="#login" class="login-link">Scholar's Compass</a>
     </div>
 
     <form class="search-form" @submit.prevent="handleSearch">
       <input
         v-model="searchQuery"
         type="text"
-        placeholder="Search"
+        placeholder="Search Colleges Here..."
         aria-label="Search colleges"
       />
     </form>

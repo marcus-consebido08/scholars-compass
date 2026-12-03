@@ -54,7 +54,7 @@ const developers = ref([
   },
   {
     id: 6,
-    name: 'Kimrosh Nathan A. Tulay',
+    name: 'Nathan Kimrosh A. Tulay',
     email: 'tulaynathan85@gmail.com',
     contact: '0927-449-8096',
     photo: '/developers/tulay.jpeg'
