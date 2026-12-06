@@ -5,7 +5,7 @@ import logoUrl from './assets/LogoTr.png'
 import LandingPage from './components/LandingPage.vue'
 import MapSect from './components/MapSect.vue'
 import SurveySect from './components/SurveySect.vue'
-import AboutSect from './components/AboutSect.vue'
+import AboutSect from './components/AboutSect2.vue'
 
 const colleges = collegesData
 const selectedCollege = ref(null)
