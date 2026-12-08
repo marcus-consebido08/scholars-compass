@@ -77,9 +77,9 @@ function handleSearch() {
 .hero-map-layout {
   min-height: calc(100vh - 80px);
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
   align-items: center;
-  gap: clamp(24px, 4vw, 56px);
+  gap: clamp(12px, 1.5vw, 24px);
   padding: 40px clamp(24px, 5vw, 72px);
   background-color: #8b9ab1;
 }

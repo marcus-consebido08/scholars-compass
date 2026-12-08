@@ -39,7 +39,6 @@ const emit = defineEmits(['start-survey'])
 .hero {
   flex: 1;
   width: 100%;
-  max-width: 720px;
   margin: 0;
   padding: 32px 0;
   display: flex;
@@ -50,22 +49,23 @@ const emit = defineEmits(['start-survey'])
 }
 
 .title {
-  font-size: clamp(2.5rem, 6vw, 4.25rem);
+  font-size: clamp(3.1rem, 7.2vw, 5.1rem);
   font-weight: 700;
   margin: 0 0 12px;
   line-height: 1.1;
 }
 
 .tagline {
-  font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+  font-size: clamp(1.35rem, 2.6vw, 1.75rem);
   font-style: italic;
   font-weight: 700;
   margin: 0 0 28px;
 }
 
 .description {
-  max-width: 650px;
-  font-size: 1.05rem;
+  width: 100%;
+  max-width: 45rem;
+  font-size: 1.4rem;
   line-height: 1.65;
   margin: 0 0 36px;
   text-align: justify;
@@ -76,8 +76,8 @@ const emit = defineEmits(['start-survey'])
   color: #ffffff;
   border: none;
   border-radius: 999px;
-  padding: 14px 48px;
-  font-size: 1.15rem;
+  padding: 18px 26px;
+  font-size: 1.4rem;
   font-family: Georgia, 'Times New Roman', serif;
   cursor: pointer;
   transition: background-color 0.2s ease, transform 0.1s ease;
