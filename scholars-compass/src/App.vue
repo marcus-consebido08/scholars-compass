@@ -77,11 +77,13 @@ function handleSearch() {
 .hero-map-layout {
   min-height: calc(100vh - 80px);
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
+  grid-template-columns: minmax(0, 1.42fr) minmax(300px, 0.58fr);
   align-items: center;
-  gap: clamp(12px, 1.5vw, 24px);
-  padding: 40px clamp(24px, 5vw, 72px);
-  background-color: #8b9ab1;
+  gap: clamp(20px, 2.2vw, 36px);
+  padding: 32px clamp(24px, 5vw, 72px);
+  background:
+    radial-gradient(circle at 12% 20%, rgba(255, 255, 255, 0.42), transparent 22%),
+    linear-gradient(135deg, #edf2f7 0%, #dfe7ef 100%);
 }
 
 .hero-map-layout > * {
@@ -96,9 +98,12 @@ function handleSearch() {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 14px 28px;
-  background-color: #464d6b;
-  font-family: Georgia, 'Times New Roman', serif;
+  height: 80px;
+  padding: 14px clamp(24px, 5vw, 72px);
+  background: rgba(31, 41, 71, 0.97);
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.12);
+  backdrop-filter: blur(14px);
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 .nav-left {
@@ -146,14 +151,28 @@ function handleSearch() {
 
 .search-form input {
   width: 100%;
-  padding: 10px 18px;
-  border: none;
+  padding: 12px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 999px;
-  background-color: #d6d9de;
+  background: rgba(255, 255, 255, 0.11);
   color: #1e293b;
   font-size: 0.95rem;
   font-family: system-ui, -apple-system, sans-serif;
   outline: none;
+}
+
+.search-form input {
+  color: #ffffff;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.search-form input::placeholder {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.search-form input:focus {
+  border-color: #fbbf24;
+  background: rgba(255, 255, 255, 0.16);
 }
 
 .nav-right {
