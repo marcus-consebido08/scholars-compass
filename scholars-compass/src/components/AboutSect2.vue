@@ -76,7 +76,11 @@ function nextDeveloper() {
     <div class="about-frame">
       <!-- ==================== LEFT SIDE: STATIC OVERVIEW, MISSION & VISION ==================== -->
       <div class="left-panel">
-        <h2 class="about-title">Scholar’s Compass</h2>
+        <div class="section-eyebrow">
+          <span class="eyebrow-dot"></span>
+          About the project
+        </div>
+        <h2 class="about-title">Scholar’s <span>Compass</span></h2>
 
         <p class="intro-text">
           This website tries to solve a problem that a lot of students in STEM fields have when
@@ -199,9 +203,11 @@ function nextDeveloper() {
 .about-section {
   min-height: 92vh;
   padding: 112px 32px 80px;
-  background-color: #8b9ab1;
+  background:
+    radial-gradient(circle at 12% 18%, #ffffff6b, transparent 24%),
+    linear-gradient(135deg, #edf2f7 0%, #dfe7ef 100%);
   color: #0f172a;
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -212,11 +218,13 @@ function nextDeveloper() {
 .about-frame {
   width: 100%;
   max-width: 1520px;
-  background-color: #464d6b;
-  border: 1px solid #d1d5db;
-  border-radius: 24px;
+  background:
+    radial-gradient(circle at 92% 8%, #98a9b12e, transparent 22%),
+    #464d6b;
+  border: 1px solid #ffffff40;
+  border-radius: 28px;
   padding: 52px 56px;
-  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.22);
+  box-shadow: 0 24px 60px #1b264438;
   display: grid;
   grid-template-columns: 1.6fr 1fr;
   gap: 48px;
@@ -232,12 +240,38 @@ function nextDeveloper() {
   padding-right: 8px;
 }
 
+.section-eyebrow {
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 14px;
+  color: #f8fafc;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fbbf24;
+  box-shadow: 0 0 0 4px #fbbf2429;
+}
+
 .about-title {
+  font-family: Georgia, 'Times New Roman', serif;
   font-size: clamp(2.4rem, 4.5vw, 3.4rem);
   font-weight: 800;
   margin: 0 0 20px;
   color: #d6d9de;
   letter-spacing: -0.01em;
+}
+
+.about-title span {
+  color: #fbbf24;
 }
 
 .intro-text {
@@ -255,8 +289,9 @@ function nextDeveloper() {
 }
 
 .mv-column {
-  background-color: rgba(15, 23, 42, 0.22);
-  border: 1px solid rgba(209, 213, 219, 0.35);
+  background:
+    linear-gradient(145deg, #ffffff12, #0f172a38);
+  border: 1px solid #d1d5db59;
   border-radius: 16px;
   padding: 26px 28px;
 }
@@ -266,8 +301,8 @@ function nextDeveloper() {
   font-weight: 700;
   margin: 0 0 14px;
   padding-bottom: 10px;
-  border-bottom: 1px solid rgba(214, 217, 222, 0.35);
-  color: #d6d9de;
+  border-bottom: 1px solid #fbbf244d;
+  color: #fbbf24;
 }
 
 .mv-column p {
@@ -284,8 +319,9 @@ function nextDeveloper() {
   align-items: center;
   justify-content: center;
   text-align: center;
-  background-color: rgba(152, 169, 177, 0.16);
-  border: 1px solid rgba(209, 213, 219, 0.3);
+  background:
+    linear-gradient(145deg, #98a9b129, #0f172a38);
+  border: 1px solid #d1d5db4d;
   border-radius: 20px;
   padding: 36px 24px;
 }
@@ -324,9 +360,9 @@ function nextDeveloper() {
   max-width: 330px;
   padding: 32px 24px;
   border-radius: 16px;
-  background-color: #98a9b1;
-  border: 1px solid #d1d5db;
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+  background: linear-gradient(145deg, #eef2f6 0%, #98a9b1 100%);
+  border: 1px solid #ffffffb3;
+  box-shadow: 0 14px 28px #0f172a38;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -337,9 +373,9 @@ function nextDeveloper() {
   width: 132px;
   height: 132px;
   border-radius: 50%;
-  border: 3px solid #464d6b;
+  border: 3px solid #fbbf24;
   background-color: #eef2f6;
-  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.22);
+  box-shadow: 0 0 0 6px #ffffff29, 0 10px 20px #0f172a38;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -369,7 +405,8 @@ function nextDeveloper() {
 .dev-detail {
   margin: 3px 0;
   font-size: 0.96rem;
-  color: #f8fafc;
+  color: #1f2947;
+  font-weight: 600;
   word-break: break-word;
 }
 
@@ -379,19 +416,22 @@ function nextDeveloper() {
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  border: 1px solid #d1d5db;
-  background-color: #5a637f;
+  border: 1px solid #ffffff38;
+  background-color: #1f2947;
   color: #ffffff;
   font-size: 1.4rem;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background-color 0.2s ease, transform 0.15s ease;
+  box-shadow: 0 8px 18px #0f172a38;
+  transition: background-color 0.18s ease, transform 0.15s ease, border-color 0.18s ease;
 }
 
 .nav-arrow:hover {
-  background-color: #2f354d;
+  background-color: #fbbf24;
+  border-color: #fbbf24;
+  color: #1f2947;
   transform: scale(1.07);
 }
 
@@ -406,14 +446,14 @@ function nextDeveloper() {
   height: 11px;
   border-radius: 50%;
   border: none;
-  background-color: rgba(255, 255, 255, 0.35);
+  background-color: #ffffff59;
   cursor: pointer;
   padding: 0;
   transition: transform 0.15s ease, background-color 0.15s ease;
 }
 
 .dot.active {
-  background-color: #d6d9de;
+  background-color: #fbbf24;
   transform: scale(1.25);
 }
 
@@ -455,6 +495,11 @@ function nextDeveloper() {
   .left-panel {
     padding-right: 0;
     text-align: center;
+  }
+
+  .section-eyebrow {
+    margin-left: auto;
+    margin-right: auto;
   }
 }
 

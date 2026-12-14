@@ -40,14 +40,21 @@ function handleSearch() {
       <div class="logo-circle">
         <img class="logo-image" :src="logoUrl" alt="Scholar Compass logo" />
       </div>
-      <a href="#login" class="login-link">Scholar's Compass</a>
+      <div class="brand-name" aria-label="Scholar's Compass">
+        <span>Scholar's</span>
+        <strong>Compass</strong>
+      </div>
     </div>
 
     <form class="search-form" @submit.prevent="handleSearch">
+      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2" />
+        <path d="m16 16 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </svg>
       <input
         v-model="searchQuery"
         type="text"
-        placeholder="Search Colleges Here..."
+        placeholder="Search colleges..."
         aria-label="Search colleges"
       />
     </form>
@@ -82,7 +89,7 @@ function handleSearch() {
   gap: clamp(20px, 2.2vw, 36px);
   padding: 32px clamp(24px, 5vw, 72px);
   background:
-    radial-gradient(circle at 12% 20%, rgba(255, 255, 255, 0.42), transparent 22%),
+    radial-gradient(circle at 12% 20%, #ffffff6b, transparent 22%),
     linear-gradient(135deg, #edf2f7 0%, #dfe7ef 100%);
 }
 
@@ -100,8 +107,8 @@ function handleSearch() {
   gap: 16px;
   height: 80px;
   padding: 14px clamp(24px, 5vw, 72px);
-  background: rgba(31, 41, 71, 0.97);
-  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.12);
+  background: #1f2947f7;
+  box-shadow: 0 8px 30px #0f172a1e;
   backdrop-filter: blur(14px);
   font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
@@ -116,12 +123,14 @@ function handleSearch() {
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  background-color: #464d6b;
+  border: 1px solid #ffffff24;
+  background: #ffffff10;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   overflow: hidden;
+  box-shadow: 0 6px 18px #0f172a26;
 }
 
 .logo-image {
@@ -131,7 +140,6 @@ function handleSearch() {
   object-fit: contain;
 }
 
-.login-link,
 .nav-right a {
   color: #ffffff;
   text-decoration: none;
@@ -139,22 +147,54 @@ function handleSearch() {
   font-size: 1.05rem;
 }
 
-.login-link:hover,
-.nav-right a:hover {
-  text-decoration: underline;
+.brand-name {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  color: #ffffff;
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.brand-name span {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  opacity: 0.82;
+}
+
+.brand-name strong {
+  color: #fbbf24;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
 }
 
 .search-form {
+  position: relative;
   flex: 1;
   max-width: 460px;
 }
 
+.search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  color: #f8fafc;
+  transform: translateY(-50%);
+  pointer-events: none;
+  opacity: 0.72;
+}
+
 .search-form input {
   width: 100%;
-  padding: 12px 18px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 12px 18px 12px 44px;
+  border: 1px solid #ffffff1e;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.11);
+  background: #ffffff1c;
   color: #1e293b;
   font-size: 0.95rem;
   font-family: system-ui, -apple-system, sans-serif;
@@ -167,12 +207,12 @@ function handleSearch() {
 }
 
 .search-form input::placeholder {
-  color: rgba(255, 255, 255, 0.62);
+  color: #ffffff9e;
 }
 
 .search-form input:focus {
   border-color: #fbbf24;
-  background: rgba(255, 255, 255, 0.16);
+  background: #ffffff29;
 }
 
 .nav-right {
@@ -181,8 +221,36 @@ function handleSearch() {
   gap: 24px;
 }
 
+.nav-right a {
+  position: relative;
+  padding: 8px 0;
+  font-size: 0.95rem;
+  transition: color 0.18s ease;
+}
+
+.nav-right a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: #fbbf24;
+  transition: right 0.18s ease;
+}
+
+.nav-right a:hover {
+  color: #fbbf24;
+}
+
+.nav-right a:hover::after {
+  right: 0;
+}
+
 @media (max-width: 768px) {
   .navbar {
+    height: auto;
     flex-wrap: wrap;
     padding: 14px 16px;
   }

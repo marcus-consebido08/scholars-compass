@@ -132,11 +132,11 @@ onBeforeUnmount(() => {
   max-width: 480px;
   justify-self: center;
   padding: 0;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.82);
+  background: #ffffffb8;
+  border: 1px solid #ffffffd1;
   border-radius: 24px;
   padding: 16px;
-  box-shadow: 0 24px 55px rgba(31, 41, 71, 0.15);
+  box-shadow: 0 24px 55px #1f294726;
   backdrop-filter: blur(12px);
   color: #1e293b;
   font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -194,7 +194,7 @@ onBeforeUnmount(() => {
   border-radius: 16px;
   overflow: hidden;
   border: 1px solid #cbd5e1;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 0 0 1px #ffffffb3;
   z-index: 1;
 }
 

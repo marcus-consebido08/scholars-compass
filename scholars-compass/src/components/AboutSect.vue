@@ -226,7 +226,7 @@ const developers = ref([
 .slide-content {
   flex: 1;
   text-align: center;
-  background-color: #464d6b;
+  background-color: #f8fafcad;
   border: 1px solid #d1d5db;
   border-radius: 18px;
   padding: 36px 40px;
@@ -402,7 +402,7 @@ const developers = ref([
   height: 10px;
   border-radius: 50%;
   border: none;
-  background-color: rgba(255, 255, 255, 0.45);
+  background-color: #ffffff73;
   cursor: pointer;
   padding: 0;
 }

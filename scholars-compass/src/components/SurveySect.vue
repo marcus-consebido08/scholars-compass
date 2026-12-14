@@ -9,31 +9,31 @@ const emit = defineEmits(['submit-survey'])
 const questions = ref([
   {
     id: 'q1',
-    question: 'Question 1 Placeholder: What field or program are you interested in?',
+    question: 'Which field are you most interested in studying?',
     options: [
-      'Answer Option A (e.g., Engineering & Architecture)',
-      'Answer Option B (e.g., Information Technology & Computer Science)',
-      'Answer Option C (e.g., Health & Allied Sciences)',
-      'Answer Option D (e.g., Natural & Applied Sciences)'
+      'Engineering & Architecture',
+      'Information Technology & Computer Science',
+      'Health & Allied Sciences',
+      'Natural & Applied Sciences'
     ]
   },
   {
     id: 'q2',
-    question: 'Question 2 Placeholder: What is your preferred tuition budget range?',
+    question: 'What tuition range works best for you?',
     options: [
-      'Answer Option A (e.g., Free Tuition / Public State University)',
-      'Answer Option B (e.g., Low to Moderate)',
-      'Answer Option C (e.g., Flexible / Private Institution)'
+      'Free tuition at a public university',
+      'Low to moderate tuition',
+      'Flexible budget at a private institution'
     ]
   },
   {
     id: 'q3',
-    question: 'Question 3 Placeholder: Which location or distance do you prefer?',
+    question: 'Where would you prefer to study?',
     options: [
-      'Answer Option A (e.g., Within Batangas)',
-      'Answer Option B (e.g., Nearby CALABARZON)',
-      'Answer Option C (e.g., Metro Manila)',
-      'Answer Option D (e.g., Anywhere)'
+      'Within Batangas',
+      'Nearby CALABARZON',
+      'Metro Manila',
+      'Any location that fits'
     ]
   }
 ])
@@ -74,10 +74,21 @@ function goBack() {
   <section id="survey" class="survey-section">
     <div class="survey-wrapper">
       <header class="survey-header">
-        <h2>College Preference Survey</h2>
+        <div class="section-eyebrow">
+          <span class="eyebrow-dot"></span>
+          College preference check
+        </div>
+        <h2>Find the right fit <span>for you</span></h2>
         <p class="step-indicator">
           Question {{ currentStep + 1 }} of {{ questions.length }}
         </p>
+        <div class="progress-track" aria-hidden="true">
+          <span
+            v-for="(_, idx) in questions"
+            :key="idx"
+            :class="{ active: idx <= currentStep }"
+          ></span>
+        </div>
       </header>
 
       <!-- Non-directional fade between questions -->
@@ -131,9 +142,12 @@ function goBack() {
 .survey-section {
   min-height: 92vh;
   padding: 112px 32px 84px;
-  background-color: #ffffff;
+  background:
+    radial-gradient(circle at 88% 18%, #98a9b14a, transparent 24%),
+    radial-gradient(circle at 12% 82%, #ffffff6b, transparent 22%),
+    linear-gradient(135deg, #edf2f7 0%, #dfe7ef 100%);
   color: #1e293b;
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -149,11 +163,38 @@ function goBack() {
   margin-bottom: 32px;
 }
 
+.section-eyebrow {
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 auto 12px;
+  color: #1f2947;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fbbf24;
+  box-shadow: 0 0 0 4px #fbbf2429;
+}
+
 .survey-header h2 {
+  font-family: Georgia, 'Times New Roman', serif;
   margin: 0 0 8px;
   font-size: clamp(2.2rem, 4.2vw, 3.1rem);
   font-weight: 800;
-  color: #1e293b;
+  color: #1f2947;
+  letter-spacing: -0.035em;
+}
+
+.survey-header h2 span {
+  color: #f59e0b;
 }
 
 .step-indicator {
@@ -163,12 +204,34 @@ function goBack() {
   color: #64748b;
 }
 
+.progress-track {
+  display: grid;
+  grid-template-columns: repeat(v-bind('questions.length'), 1fr);
+  gap: 8px;
+  max-width: 420px;
+  margin: 18px auto 0;
+}
+
+.progress-track span {
+  height: 4px;
+  border-radius: 999px;
+  background: #cbd5e1;
+  transition: background-color 0.2s ease;
+}
+
+.progress-track span.active {
+  background: #fbbf24;
+}
+
 /* Scaled-up slate-blue question container */
 .question-container {
-  background-color: #8fa1b5;
-  border-radius: 22px;
+  background:
+    radial-gradient(circle at 92% 8%, #98a9b12e, transparent 22%),
+    #464d6b;
+  border: 1px solid #ffffff40;
+  border-radius: 28px;
   padding: 52px 56px;
-  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 24px 60px #1b264438;
 }
 
 .question-text {
@@ -194,8 +257,8 @@ function goBack() {
   text-align: left;
   padding: 24px 28px;
   border-radius: 16px;
-  border: 2px solid rgba(255, 255, 255, 0.5);
-  background-color: rgba(255, 255, 255, 0.2);
+  border: 1px solid #ffffff38;
+  background: linear-gradient(145deg, #ffffff12, #0f172a38);
   color: #ffffff;
   font-size: 1.18rem;
   font-weight: 600;
@@ -207,15 +270,16 @@ function goBack() {
 }
 
 .option-box:hover {
-  background-color: rgba(255, 255, 255, 0.32);
-  border-color: #ffffff;
+  background: #ffffff1f;
+  border-color: #fbbf2480;
   transform: translateY(-2px);
 }
 
 .option-box.selected {
-  background-color: #464d6b;
-  border-color: #ffffff;
-  color: #ffffff;
+  background: #fbbf24;
+  border-color: #fbbf24;
+  color: #1f2947;
+  box-shadow: 0 10px 24px #fbbf243d;
 }
 
 /* Larger Bottom Next / Back Buttons */
@@ -247,12 +311,14 @@ function goBack() {
 }
 
 .btn-next {
-  background-color: #464d6b;
-  color: #ffffff;
+  background-color: #fbbf24;
+  color: #1f2947;
+  box-shadow: 0 12px 28px #fbbf243d;
 }
 
 .btn-next:hover:not(:disabled) {
-  background-color: #2f354d;
+  background-color: #f59e0b;
+  transform: translateY(-2px);
 }
 
 .btn-next:disabled {

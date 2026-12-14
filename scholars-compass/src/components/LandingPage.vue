@@ -25,21 +25,14 @@ const emit = defineEmits(['start-survey'])
         <p class="tagline">Explore. Compare. Choose with confidence.</p>
 
         <p class="description">
-          Discover college courses and campuses across Batangas and CALABARZON based on what
+          Discover college courses and campuses across Batangas based on what
           interests you, what you do best, and where you want to go.
         </p>
 
         <div class="hero-actions">
           <button class="cta-button" type="button" @click="emit('start-survey')">
             Find my college
-            <svg viewBox="0 0 20 20" aria-hidden="true">
-              <path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
           </button>
-          <a class="secondary-link" href="#map-section">
-            Explore the map
-            <span aria-hidden="true">↓</span>
-          </a>
         </div>
 
         <div class="hero-points" aria-label="Scholar's Compass features">
@@ -86,7 +79,7 @@ const emit = defineEmits(['start-survey'])
   overflow: hidden;
   border-radius: 28px;
   background: #24304f;
-  box-shadow: 0 24px 60px rgba(27, 38, 68, 0.22);
+  box-shadow: 0 24px 60px #1b264438;
 }
 
 .hero > *:not(.hero-bg-photo):not(.hero-overlay) {
@@ -111,7 +104,7 @@ const emit = defineEmits(['start-survey'])
   inset: 0;
   z-index: 0;
   background:
-    linear-gradient(90deg, rgba(31, 41, 71, 0.98) 0%, rgba(31, 41, 71, 0.88) 48%, rgba(31, 41, 71, 0.28) 100%);
+    linear-gradient(90deg, #1f2947fa 0%, #1f2947e0 48%, #1f294747 100%);
 }
 
 .hero-content {
@@ -127,9 +120,9 @@ const emit = defineEmits(['start-survey'])
   gap: 9px;
   margin-bottom: 22px;
   padding: 8px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid #ffffff38;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.09);
+  background: #ffffff17;
   backdrop-filter: blur(10px);
   color: #f8fafc;
   font-size: 0.78rem;
@@ -143,7 +136,7 @@ const emit = defineEmits(['start-survey'])
   height: 7px;
   border-radius: 50%;
   background: #fbbf24;
-  box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.16);
+  box-shadow: 0 0 0 4px #fbbf2429;
 }
 
 .title {
@@ -173,13 +166,12 @@ const emit = defineEmits(['start-survey'])
   font-size: clamp(1rem, 1.25vw, 1.12rem);
   line-height: 1.72;
   margin: 0 0 30px;
-  color: rgba(248, 250, 252, 0.82);
+  color: #f8fafcd1;
 }
 
 .hero-actions {
   display: flex;
   align-items: center;
-  gap: 22px;
 }
 
 .cta-button {
@@ -187,7 +179,6 @@ const emit = defineEmits(['start-survey'])
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
   background: #fbbf24;
   color: #1f2947;
   border: none;
@@ -197,49 +188,14 @@ const emit = defineEmits(['start-survey'])
   font-family: inherit;
   font-weight: 850;
   cursor: pointer;
-  box-shadow: 0 12px 28px rgba(251, 191, 36, 0.24);
+  box-shadow: 0 12px 28px #fbbf243d;
   transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .cta-button:hover {
   transform: translateY(-3px);
   background: #f59e0b;
-  box-shadow: 0 16px 32px rgba(245, 158, 11, 0.28);
-}
-
-.cta-button svg {
-  width: 20px;
-  height: 20px;
-  transition: transform 0.18s ease;
-}
-
-.cta-button:hover svg {
-  transform: translateX(3px);
-}
-
-.secondary-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: #ffffff;
-  text-decoration: none;
-  font-size: 0.95rem;
-  font-weight: 750;
-}
-
-.secondary-link span {
-  display: grid;
-  width: 30px;
-  height: 30px;
-  place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 50%;
-  transition: background-color 0.18s ease, transform 0.18s ease;
-}
-
-.secondary-link:hover span {
-  background: rgba(255, 255, 255, 0.12);
-  transform: translateY(2px);
+  box-shadow: 0 16px 32px #f59e0b47;
 }
 
 .hero-points {
@@ -248,7 +204,7 @@ const emit = defineEmits(['start-survey'])
   gap: 18px;
   margin-top: 42px;
   padding-top: 22px;
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  border-top: 1px solid #ffffff29;
 }
 
 .hero-point {
@@ -265,13 +221,13 @@ const emit = defineEmits(['start-survey'])
 .hero-point span {
   margin-top: 4px;
   font-size: 0.76rem;
-  color: rgba(248, 250, 252, 0.68);
+  color: #f8fafcad;
 }
 
 .point-divider {
   width: 1px;
   height: 34px;
-  background: rgba(255, 255, 255, 0.16);
+  background: #ffffff29;
 }
 
 @media (max-width: 1100px) {
@@ -281,7 +237,7 @@ const emit = defineEmits(['start-survey'])
 
   .hero-overlay {
     background:
-      linear-gradient(90deg, rgba(31, 41, 71, 0.98) 0%, rgba(31, 41, 71, 0.82) 68%, rgba(31, 41, 71, 0.48) 100%);
+      linear-gradient(90deg, #1f2947fa 0%, #1f2947d1 68%, #1f29477a 100%);
   }
 }
 
@@ -293,7 +249,7 @@ const emit = defineEmits(['start-survey'])
   }
 
   .hero-overlay {
-    background: rgba(31, 41, 71, 0.88);
+    background: #1f2947e0;
   }
 
   .hero-bg-photo {

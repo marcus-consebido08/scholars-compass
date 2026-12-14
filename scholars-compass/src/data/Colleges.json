@@ -1,13 +1,13 @@
 [
   {
     "id": 1,
-    "name": "University of the Philippines Los Baños",
-    "lat": 14.1675,
-    "lng": 121.2436
+    "name": "University of Batangas - Main Campus",
+    "lat": 13.7584,
+    "lng": 121.0559
   },
   {
     "id": 2,
-    "name": "Batangas State University - Main Campus",
+    "name": "Batangas State University - Pablo Borbon",
     "lat": 13.7563,
     "lng": 121.0583
   },
@@ -34,5 +34,23 @@
     "name": "De La Salle Lipa",
     "lat": 13.9429,
     "lng": 121.1474
+  },
+  {
+    "id": 7,
+    "name": "University of Batangas - Lipa",
+    "lat": 13.7584,
+    "lng": 121.0559
+  },
+  {
+    "id": 8,
+    "name": "Lyceum of the Philippines University - Batangas",
+    "lat": 13.94503,
+    "lng": 121.13120
+  },
+  {
+    "id": 9,
+    "name": "National University - Lipa",
+    "lat": 13.9547,
+    "lng": 121.1629
   }
 ]
